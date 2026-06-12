@@ -1,0 +1,172 @@
+.container {
+  max-width: 650px;
+  margin: 0 auto;
+  padding: 40px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.titleRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid var(--color-foam);
+  padding-bottom: 16px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  color: var(--color-dark-roast);
+  margin: 0;
+}
+
+.markAllBtn {
+  background: none;
+  border: 1px solid var(--border-color);
+  color: var(--color-dark-roast);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 8px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.markAllBtn:hover:not(:disabled) {
+  background-color: var(--color-foam);
+  border-color: var(--color-latte);
+  color: var(--color-primary);
+}
+
+.markAllBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.notificationCard {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-color);
+  background-color: var(--bg-surface);
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.notificationCard:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-sm);
+  border-color: var(--color-latte);
+}
+
+.unreadCard {
+  background: linear-gradient(90deg, rgba(230, 204, 178, 0.15) 0%, var(--bg-surface) 100%);
+  border-left: 4px solid var(--color-primary);
+}
+
+.iconWrapper {
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.iconLike {
+  background-color: rgba(224, 86, 114, 0.1);
+  color: #e05672;
+}
+
+.iconComment {
+  background-color: rgba(200, 157, 124, 0.1);
+  color: var(--color-latte);
+}
+
+.iconFollow {
+  background-color: rgba(46, 117, 89, 0.1);
+  color: #2e7559;
+}
+
+.iconMessage {
+  background-color: rgba(58, 125, 173, 0.1);
+  color: #3a7dad;
+}
+
+.iconMention {
+  background-color: rgba(220, 110, 50, 0.1);
+  color: #dc6e32;
+}
+
+
+.contentWrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.text {
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: var(--color-dark-roast);
+  margin: 0;
+}
+
+.usernameLink {
+  font-weight: 700;
+  color: var(--color-dark-roast);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.usernameLink:hover {
+  color: var(--color-latte);
+}
+
+.targetLink {
+  font-weight: 600;
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.targetLink:hover {
+  text-decoration: underline;
+}
+
+.time {
+  font-size: 0.78rem;
+  color: var(--color-muted);
+}
+
+.badgeDot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--color-primary);
+  border-radius: 50%;
+  position: absolute;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.emptyState {
+  text-align: center;
+  padding: 60px 24px;
+  border: 2px dashed var(--color-cream);
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-surface-glass);
+}

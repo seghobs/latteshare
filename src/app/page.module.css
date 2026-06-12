@@ -1,0 +1,288 @@
+.hero {
+  text-align: center;
+  padding: 60px 24px;
+  background: radial-gradient(circle, rgba(230, 204, 178, 0.2) 0%, transparent 70%);
+  border-radius: var(--radius-lg);
+  margin-bottom: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  animation: fadeIn 0.8s ease;
+}
+
+.heroTitle {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  line-height: 1.2;
+}
+
+.heroSubtitle {
+  font-size: 1.1rem;
+  color: var(--color-muted);
+  max-width: 600px;
+}
+
+/* Yatay Stats Banner */
+.horizontalStatsBanner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 24px 32px;
+  border-radius: var(--radius-md);
+  margin-bottom: 40px;
+  gap: 32px;
+}
+
+.bannerAbout {
+  flex: 1.5;
+}
+
+.bannerStats {
+  flex: 1;
+  display: flex;
+  justify-content: space-around;
+  width: 100%;
+  gap: 16px;
+}
+
+.bannerStatItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.bannerStatVal {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.bannerStatLabel {
+  font-size: 0.75rem;
+  color: var(--color-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-top: 2px;
+}
+
+/* Keşfet Akışı */
+.discoverSection {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.sectionTitle {
+  font-size: 1.5rem;
+  border-bottom: 2px solid var(--color-foam);
+  padding-bottom: 8px;
+  margin-bottom: 8px;
+}
+
+/* Pinterest Masonry Grid */
+.pinterestGrid {
+  column-count: 3;
+  column-gap: 24px;
+  width: 100%;
+}
+
+.pinterestCard {
+  break-inside: avoid;
+  display: inline-block;
+  width: 100%;
+  margin-bottom: 24px;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+  transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+  position: relative;
+}
+
+.pinterestCard:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-md);
+  border-color: var(--color-latte);
+}
+
+.cardImageWrapper {
+  position: relative;
+  width: 100%;
+  background-color: var(--color-foam);
+  overflow: hidden;
+  display: block;
+}
+
+.cardImage {
+  width: 100%;
+  height: auto;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.pinterestCard:hover .cardImage {
+  transform: scale(1.02);
+}
+
+/* Pinterest Hover Katmanı */
+.cardOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(44, 22, 14, 0.45);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 14px;
+  z-index: 5;
+}
+
+.cardImageWrapper:hover .cardOverlay {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.overlayFavorite {
+  align-self: flex-end;
+  position: relative;
+  z-index: 3;
+}
+
+/* Pinterest Alt Bilgi Kartı */
+.pinterestCardDetails {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pinterestCardDescription {
+  font-family: var(--font-primary);
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-dark-roast);
+  margin: 0;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.cardLinkOverlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  cursor: pointer;
+}
+
+.pinterestCardUser {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.78rem;
+  border-top: 1px dashed var(--color-foam);
+  padding-top: 8px;
+  position: relative;
+  z-index: 3;
+}
+
+.cardUserLink {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  color: var(--color-muted);
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.cardUserLink:hover {
+  color: var(--color-latte);
+}
+
+.tinyAvatar {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  color: #ffffff;
+  font-size: 0.55rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-transform: uppercase;
+}
+
+.cardLikesCount {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-muted);
+  font-weight: 600;
+}
+
+/* Akış Reklam Kartı */
+.pinterestAdCard {
+  break-inside: avoid;
+  display: inline-block;
+  width: 100%;
+  margin-bottom: 24px;
+}
+
+.emptyState {
+  text-align: center;
+  padding: 80px 24px;
+  border: 2px dashed var(--color-cream);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-glass);
+}
+
+@media (max-width: 992px) {
+  .pinterestGrid {
+    column-count: 2;
+    column-gap: 16px;
+  }
+  
+  .horizontalStatsBanner {
+    flex-direction: column;
+    padding: 24px;
+    gap: 20px;
+    text-align: center;
+  }
+  
+  .bannerStats {
+    justify-content: space-around;
+  }
+}
+
+@media (max-width: 576px) {
+  .pinterestGrid {
+    column-count: 1;
+  }
+}
+
+.albumIndicator {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background-color: rgba(44, 22, 14, 0.75);
+  color: #ffffff;
+  padding: 6px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 4;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}

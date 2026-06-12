@@ -1,0 +1,177 @@
+:root {
+  /* Coffee Latte Renk Paleti */
+  --bg-base: #f7f3ee;          /* Sütlü kahve köpüğü beyazı */
+  --bg-surface: #ffffff;
+  --bg-surface-glass: rgba(255, 255, 255, 0.75);
+  
+  --color-dark-roast: #2c160e; /* Espresso / Çekirdek rengi */
+  --color-mocha: #4e3629;      /* Orta kahve */
+  --color-latte: #c89d7c;      /* Karamel latte */
+  --color-cream: #e6ccb2;      /* Krema */
+  --color-foam: #ede0d4;       /* Köpük */
+  
+  --color-primary: var(--color-dark-roast);
+  --color-primary-hover: var(--color-mocha);
+  --color-accent: var(--color-latte);
+  --color-accent-hover: #b68560;
+  --color-muted: #7f6a5f;
+  
+  /* Kenarlık ve Gölgeler */
+  --border-color: rgba(78, 54, 41, 0.12);
+  --border-glass: rgba(255, 255, 255, 0.4);
+  --shadow-sm: 0 4px 10px rgba(44, 22, 14, 0.03);
+  --shadow-md: 0 10px 30px rgba(44, 22, 14, 0.06);
+  --shadow-lg: 0 20px 50px rgba(44, 22, 14, 0.12);
+  --shadow-glass: 0 8px 32px 0 rgba(44, 22, 14, 0.05);
+
+  /* Radius (Köşe Yuvarlama) */
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  
+  /* Fontlar (layout.tsx'teki next/font/google değişkenleriyle eşleşir) */
+  --font-primary: var(--font-sans), sans-serif;
+  --font-display: var(--font-display), serif;
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+  font-family: var(--font-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg-base);
+  color: var(--color-dark-roast);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-image: 
+    radial-gradient(at 10% 10%, rgba(230, 204, 178, 0.25) 0px, transparent 50%),
+    radial-gradient(at 90% 10%, rgba(200, 157, 124, 0.15) 0px, transparent 50%),
+    radial-gradient(at 50% 90%, rgba(237, 224, 212, 0.3) 0px, transparent 50%);
+  background-attachment: fixed;
+}
+
+/* Form Elemanlarının Font Kalıtımı */
+input, select, textarea, button {
+  font-family: var(--font-primary);
+}
+
+/* Glassmorphism Efekti */
+.glass-panel {
+  background: var(--bg-surface-glass);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-glass);
+  box-shadow: var(--shadow-glass);
+}
+
+/* Tipografi (Başlıklar Playfair Display serif fontuna geçirilerek uyum sağlandı) */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--color-dark-roast);
+}
+
+.font-serif {
+  font-family: var(--font-display);
+}
+
+/* Temel Butonlar */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: none;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(44, 22, 14, 0.2);
+}
+
+.btn-secondary {
+  background-color: var(--color-foam);
+  color: var(--color-dark-roast);
+  border: 1px solid var(--border-color);
+}
+
+.btn-secondary:hover {
+  background-color: var(--color-cream);
+  transform: translateY(-2px);
+}
+
+.btn-accent {
+  background-color: var(--color-accent);
+  color: #ffffff;
+}
+
+.btn-accent:hover {
+  background-color: var(--color-accent-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(200, 157, 124, 0.3);
+}
+
+/* Grid Yapıları */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+  width: 100%;
+}
+
+/* Animasyonlar */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Scrollbar Tasarımı */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-base);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-cream);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-latte);
+}
+
+html {
+  scroll-behavior: smooth;
+}

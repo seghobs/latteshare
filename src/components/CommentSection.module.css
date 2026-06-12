@@ -1,0 +1,583 @@
+.commentsSection {
+  padding: 20px;
+  border-top: 1px solid rgba(230, 204, 178, 0.3);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background-color: rgba(253, 251, 247, 0.4);
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.commentsTitle {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--color-dark-roast);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sortSelector {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  color: var(--color-muted);
+}
+
+.sortSelect {
+  border: none;
+  background: transparent;
+  color: var(--color-dark-roast);
+  font-weight: 700;
+  cursor: pointer;
+  outline: none;
+}
+
+/* Yorum Ekleme Formu */
+.commentForm {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  border-top: 1px solid rgba(230, 204, 178, 0.3);
+  padding: 14px 20px;
+  margin: 16px -20px -20px -20px;
+  width: calc(100% + 40px);
+  background-color: rgba(253, 251, 247, 0.6);
+  box-sizing: border-box;
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-sm);
+  user-select: none;
+}
+
+.textarea {
+  flex: 1;
+  border: none;
+  background: transparent;
+  padding: 6px 0;
+  font-size: 0.88rem;
+  color: var(--color-dark-roast);
+  outline: none;
+  resize: none;
+  height: 24px;
+  line-height: 24px;
+  font-family: inherit;
+  overflow: hidden;
+}
+
+.submitBtnText {
+  background: none;
+  border: none;
+  color: var(--color-primary);
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+  padding: 4px 8px;
+  transition: opacity 0.2s ease;
+}
+
+.submitBtnText:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.loginPrompt {
+  padding: 14px 20px;
+  background-color: rgba(78, 54, 41, 0.03);
+  border-top: 1px solid rgba(230, 204, 178, 0.3);
+  font-size: 0.85rem;
+  color: var(--color-muted);
+  text-align: center;
+  width: calc(100% + 40px);
+  margin: 16px -20px -20px -20px;
+  box-sizing: border-box;
+}
+
+/* Yorum Listesi */
+.commentsList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 5px;
+}
+
+.noComments {
+  text-align: center;
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  padding: 16px 0;
+}
+
+/* Yorum Kartı Çerçevesi */
+.commentWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(230, 204, 178, 0.15);
+  background-color: transparent;
+  transition: background-color 0.3s ease;
+}
+
+.commentWrapper:last-child {
+  border-bottom: none;
+}
+
+.pinnedComment {
+  background-color: rgba(200, 157, 124, 0.05);
+  border: 1px solid rgba(200, 157, 124, 0.15);
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+}
+
+/* Sabitlendi Rozeti */
+.pinnedBadge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.72rem;
+  color: var(--color-latte);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.pinnedIcon {
+  color: var(--color-latte);
+}
+
+.commentBody {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.commentAvatar {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.85rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.commentContentWrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.commentMeta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.commentAuthor {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-dark-roast);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.commentAuthor:hover {
+  color: var(--color-latte);
+}
+
+.creatorBadge {
+  font-size: 0.65rem;
+  font-weight: 800;
+  background-color: var(--color-dark-roast);
+  color: #ffffff;
+  padding: 2px 6px;
+  border-radius: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.commentTime {
+  font-size: 0.78rem;
+  color: var(--color-muted);
+}
+
+.commentText {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--color-dark-roast);
+  word-break: break-word;
+  margin: 0;
+}
+
+/* Yorum Eylemleri */
+.commentActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.actionBtn {
+  background: transparent;
+  border: none;
+  color: var(--color-muted);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+}
+
+.actionBtn:hover {
+  color: var(--color-primary);
+  background-color: rgba(78, 54, 41, 0.05);
+}
+
+.actionBtnText {
+  background: transparent;
+  border: none;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--color-muted);
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 12px;
+  transition: all 0.2s ease;
+}
+
+.actionBtnText:hover {
+  color: var(--color-primary);
+  background-color: rgba(78, 54, 41, 0.05);
+}
+
+.actionVal {
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.activeLike {
+  color: var(--color-latte) !important;
+}
+
+.activePin {
+  color: var(--color-latte) !important;
+}
+
+.activeHeart {
+  color: #e63946 !important;
+}
+
+.deleteBtn:hover {
+  color: #a30000 !important;
+  background-color: rgba(163, 0, 0, 0.05) !important;
+}
+
+/* Yaratıcı Kalbi Rozeti (Creator Heart) */
+.heartedIndicator {
+  display: flex;
+  align-items: center;
+  position: relative;
+  margin-left: 4px;
+}
+
+.heartedAvatar {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid #ffffff;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+}
+
+.heartMini {
+  position: absolute;
+  bottom: -4px;
+  right: -4px;
+  color: #ffffff;
+  background-color: #e63946;
+  border-radius: 50%;
+  padding: 1.5px;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+
+/* Yanıt Giriş Formu */
+.replyForm {
+  margin-left: 54px;
+  margin-top: 4px;
+  animation: fadeIn 0.25s ease;
+}
+
+.replyFormWrapper {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+}
+
+.replyArrow {
+  color: var(--color-muted);
+  display: flex;
+  align-items: center;
+}
+
+.replyAvatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  user-select: none;
+}
+
+.replyInputs {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 4px;
+}
+
+.replyInput {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-size: 0.88rem;
+  color: var(--color-dark-roast);
+  outline: none;
+  padding: 6px 0;
+}
+
+.replyButtons {
+  display: flex;
+  gap: 6px;
+}
+
+/* Yanıtlar Bölümü (Replies Indent Block) */
+.repliesBlock {
+  margin-left: 54px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.toggleRepliesBtn {
+  background: transparent;
+  border: none;
+  color: var(--color-latte);
+  font-weight: 700;
+  font-size: 0.82rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 16px;
+  align-self: flex-start;
+  transition: all 0.2s ease;
+}
+
+.toggleRepliesBtn:hover {
+  background-color: rgba(200, 157, 124, 0.08);
+}
+
+.repliesList {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 8px;
+  padding-left: 8px;
+  border-left: 2px solid var(--color-foam);
+  animation: slideDown 0.3s ease;
+}
+
+.replyItem {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.replyContentWrapper {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.replyMeta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.replyAuthor {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-dark-roast);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.replyAuthor:hover {
+  color: var(--color-latte);
+}
+
+.replyTime {
+  font-size: 0.72rem;
+  color: var(--color-muted);
+}
+
+.replyText {
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--color-dark-roast);
+  margin: 0;
+  word-break: break-word;
+}
+
+.replyMention {
+  color: var(--color-latte);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.replyActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Mention Autocomplete Suggestions Dropdown */
+.commentForm, .replyFormWrapper {
+  position: relative;
+}
+
+.mentionDropdown {
+  position: absolute;
+  bottom: 100%;
+  left: 50px; /* Offset to align under the text field */
+  width: 260px;
+  max-height: 200px;
+  overflow-y: auto;
+  background-color: #ffffff;
+  border: 1px solid var(--color-cream);
+  border-radius: var(--radius-md);
+  box-shadow: 0 4px 16px rgba(46, 37, 33, 0.15);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  padding: 6px 0;
+  margin-bottom: 8px;
+  animation: slideDown 0.2s ease;
+}
+
+.replyFormWrapper .mentionDropdown {
+  left: 80px; /* Adjust alignment for reply inputs */
+}
+
+.mentionItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  width: 100%;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  transition: background-color 0.15s ease;
+}
+
+.mentionItem:hover, .mentionItemActive {
+  background-color: rgba(200, 157, 124, 0.1);
+}
+
+.mentionAvatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.mentionInfo {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.mentionUsername {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--color-dark-roast);
+}
+
+.mentionFullName {
+  font-size: 0.7rem;
+  color: var(--color-muted);
+}
+
